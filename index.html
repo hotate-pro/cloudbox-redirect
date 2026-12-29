@@ -6,12 +6,52 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta http-equiv="refresh" content="0;url=https://verde-responses-com-intl.trycloudflare.com" />
+  <noscript><meta http-equiv="refresh" content="0;url=https://poll-jewish-charges-picture.trycloudflare.com" /></noscript>
   <title>CloudBox Portal — リダイレクト中...</title>
   <script>
-    (function () {
-      var target = "https://verde-responses-com-intl.trycloudflare.com" + window.location.search + window.location.hash;
-      window.location.replace(target);
+    (async function () {
+      var suffix = window.location.search + window.location.hash;
+      var fallback = "https://poll-jewish-charges-picture.trycloudflare.com";
+      var btn = null;
+      function go(url) {
+        if (url && /^https:\/\//i.test(url)) {
+          window.location.replace(url + suffix);
+        } else {
+          window.location.replace(fallback + suffix);
+        }
+      }
+      try {
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 2200);
+        var apiResp = await fetch(
+          'https://api.github.com/repos/hotate-pro/cloudbox-redirect/contents/url.json?t=' + Date.now(),
+          { cache: 'no-store', signal: ctrl.signal }
+        );
+        clearTimeout(timer);
+        if (apiResp.ok) {
+          var meta = await apiResp.json();
+          if (meta && meta.content) {
+            var decoded = JSON.parse(atob(meta.content.replace(/\s/g, '')));
+            if (decoded && decoded.url && /^https:\/\//i.test(decoded.url)) {
+              go(decoded.url);
+              return;
+            }
+          }
+        }
+      } catch (e) {}
+      try {
+        var localResp = await fetch('./url.json?t=' + Date.now(), { cache: 'no-store' });
+        if (localResp.ok) {
+          var lj = await localResp.json();
+          if (lj && lj.url && /^https:\/\//i.test(lj.url)) {
+            go(lj.url);
+            return;
+          }
+        }
+      } catch (e) {}
+      btn = document.getElementById('redirectLink');
+      if (btn) btn.href = fallback;
+      go(fallback);
     })();
   </script>
   <style>
@@ -24,9 +64,9 @@
 <body>
   <div class="card">
     <h2>☁️ CloudBox Portal へ移動中...</h2>
-    <p>自動で開かない場合は下のボタンをタップしてください。</p>
-    <a class="btn" href="https://verde-responses-com-intl.trycloudflare.com">https://verde-responses-com-intl.trycloudflare.com</a>
-    <div class="meta">更新日時 (JST): 2026-12-29 13:45:56</div>
+    <p>最新の Cloudflare URL を取得して自動転送しています。</p>
+    <a id="redirectLink" class="btn" href="https://poll-jewish-charges-picture.trycloudflare.com">https://poll-jewish-charges-picture.trycloudflare.com</a>
+    <div class="meta">更新日時 (JST): 2026-12-29 13:50:10</div>
   </div>
 </body>
 </html>
